@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HYSI — Encrypted Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Star canvas background -->
+  <canvas id="starfield"></canvas>
+
+  <!-- Nebula blobs -->
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+
+  <!-- ══════════════ LANDING PAGE ══════════════ -->
+  <div id="landing" class="screen active">
+    <div class="landing-inner">
+      <div class="logo-wrap">
+        <div class="logo-orbit">
+          <div class="orbit-ring ring-1"></div>
+          <div class="orbit-ring ring-2"></div>
+          <div class="planet"></div>
+        </div>
+        <h1 class="logo-text">HYSI</h1>
+        <p class="logo-sub">ENCRYPTED TRANSMISSION NETWORK</p>
+      </div>
+
+      <div class="landing-card">
+        <div class="card-glow"></div>
+        <p class="card-label">IDENTIFY YOURSELF, COSMONAUT</p>
+        <div class="input-group">
+          <span class="input-icon">⬡</span>
+          <input
+            type="text"
+            id="username-input"
+            class="text-input"
+            placeholder="enter callsign..."
+            maxlength="32"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <button id="enter-btn" class="btn-primary" disabled>
+          <span class="btn-text">INITIATE TRANSMISSION</span>
+          <span class="btn-arrow">→</span>
+        </button>
+        <p class="card-hint">All messages are Base64 encoded. Decode at your own discretion.</p>
+      </div>
+
+      <div class="landing-stats">
+        <div class="stat"><span class="stat-val" id="online-count-landing">—</span><span class="stat-label">ONLINE</span></div>
+        <div class="stat-div">◈</div>
+        <div class="stat"><span class="stat-val">BASE64</span><span class="stat-label">CIPHER</span></div>
+        <div class="stat-div">◈</div>
+        <div class="stat"><span class="stat-val">∞</span><span class="stat-label">SECTOR</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ CHAT ROOM ══════════════ -->
+  <div id="chatroom" class="screen">
+    <header class="chat-header">
+      <div class="header-left">
+        <div class="header-planet"></div>
+        <div>
+          <h2 class="header-title">HYSI</h2>
+          <p class="header-sub">ENCRYPTED CHANNEL · SECTOR-7</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="online-badge">
+          <span class="online-dot"></span>
+          <span id="online-count">1</span> ONLINE
+        </div>
+        <button class="btn-leave" id="leave-btn" title="Leave channel">✕</button>
+      </div>
+    </header>
+
+    <div class="chat-body">
+      <div id="messages" class="messages-list"></div>
+      <div id="scroll-hint" class="scroll-hint hidden">↓ new transmissions</div>
+    </div>
+
+    <footer class="chat-footer">
+      <div class="footer-user">
+        <span class="footer-callsign" id="footer-username"></span>
+      </div>
+      <div class="input-row">
+        <div class="msg-input-wrap">
+          <span class="msg-prefix">B64›</span>
+          <textarea
+            id="msg-input"
+            class="msg-input"
+            placeholder="type your message… it will be encoded"
+            maxlength="500"
+            rows="1"
+            spellcheck="false"
+            autocomplete="off"
+          ></textarea>
+        </div>
+        <button id="send-btn" class="btn-send" disabled>
+          <span class="send-icon">⟶</span>
+        </button>
+      </div>
+      <p class="footer-note">Messages are automatically encoded in Base64 before transmission.</p>
+    </footer>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
